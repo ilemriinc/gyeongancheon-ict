@@ -1,0 +1,124 @@
+/* ═══════════════════════════════════════
+   YajeokPanel — 야적퇴비 오른쪽 패널
+═══════════════════════════════════════ */
+
+.yajeok-panel {
+  width: 50%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0d1117;
+  border-left: 2px solid rgba(245, 127, 0, 0.4);
+  animation: yajeok-slide-in 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  z-index: 5;
+}
+
+@keyframes yajeok-slide-in {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* 헤더 */
+.yajeok-panel__header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(13, 17, 23, 0.98);
+  border-bottom: 1px solid rgba(245, 127, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.yajeok-panel__title {
+  display: flex; align-items: center; gap: 8px;
+  font-size: calc(14px + var(--font-bump)); font-weight: 700; color: #ffb300;
+  letter-spacing: 0.04em;
+}
+
+.yajeok-panel__icon { font-size: 18px; }
+
+.yajeok-panel__close {
+  background: none; border: none; color: #8b949e;
+  cursor: pointer; font-size: 18px; padding: 2px 6px;
+  border-radius: 4px; transition: color 0.15s, background 0.15s;
+}
+.yajeok-panel__close:hover { color: #ff4444; background: rgba(255,68,68,0.1); }
+
+/* 사진 */
+.yajeok-panel__img-wrap {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0e14;
+  border-bottom: 1px solid rgba(245, 127, 0, 0.15);
+  min-height: 0;
+}
+
+.yajeok-panel__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.yajeok-panel__no-img {
+  color: #8b949e;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* 정보 */
+.yajeok-panel__info {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(13, 17, 23, 0.98);
+  flex-shrink: 0;
+}
+
+.yajeok-panel__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.yajeok-panel__key {
+  font-family: var(--font-mono, monospace);
+  font-size: calc(11px + var(--font-bump));
+  letter-spacing: 0.1em;
+  color: #8b949e;
+  min-width: 60px;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+
+.yajeok-panel__val {
+  font-size: calc(13px + var(--font-bump));
+  color: #c9d1d9;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.yajeok-panel__val--red {
+  color: #ff4444;
+  font-weight: 700;
+}
+
+.yajeok-panel__val--highlight {
+  color: #ffb300;
+  font-weight: 700;
+  font-size: calc(14px + var(--font-bump));
+}
+
+/* 구분선 */
+.yajeok-panel__divider {
+  margin: 8px 0 4px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(245, 127, 0, 0.2);
+  font-size: calc(12px + var(--font-bump));
+  font-weight: 700;
+  color: #ffb300;
+  letter-spacing: 0.05em;
+}

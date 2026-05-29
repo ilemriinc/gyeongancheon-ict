@@ -1,0 +1,6 @@
+  { id: 'pollution',  icon: '◈', label: '오염원',     en: 'POLLUTION', children: [
+    { id: 'sewage',          label: '환경기초시설' },
+    { id: 'self_composting', label: '자가처리퇴비화' },
+    { id: 'livestock',       label: '축산시설' },
+    { id: 'yajeok',          label: '야적퇴비' },
+  ]},

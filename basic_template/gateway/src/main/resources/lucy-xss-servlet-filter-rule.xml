@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Lucy XSS Servlet Filter Rule 설정
+  - 행안부 권고 XSS 방어 필터 (네이버 오픈소스)
+  - 모든 요청 파라미터에 자동 적용
+  - useDefaultRule="true" → 기본 이스케이프 규칙 적용
+-->
+<config xmlns="http://www.navercorp.com/lucy-xss-servlet">
+    <defenders>
+        <!-- 기본 XSS 방어자 -->
+        <defender>
+            <name>xssBasicFilter</name>
+            <class>com.nhncorp.lucy.security.xss.listener.SecurityFilterListener</class>
+            <init-param>
+                <param-name>filterConfig</param-name>
+                <param-value>lucy-xss.xml</param-value>
+            </init-param>
+        </defender>
+    </defenders>
+
+    <!-- 기본 방어자: 모든 파라미터에 xssBasicFilter 적용 -->
+    <default>
+        <defender>xssBasicFilter</defender>
+    </default>
+
+    <!-- XSS 필터 예외 URL 패턴 (필요 시 추가) -->
+    <!-- 예: 에디터 입력 허용 URL
+    <url>
+        <url-pattern>/api/editor/**</url-pattern>
+        <enable>false</enable>
+    </url>
+    -->
+</config>

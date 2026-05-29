@@ -1,0 +1,1 @@
+  ST:        new Style({ stroke: new Stroke({ color: '#003087', width: 3 }), fill: new Fill({ color: 'rgba(0,48,135,0.5)' }) }),  // ← 채움+진파랑

@@ -1,0 +1,36 @@
+/* ══════════════════════════════════════════════════════════
+   SentinelTimeline — 지도 하단 타임라인 바 (컴팩트 플로팅)
+══════════════════════════════════════════════════════════ */
+.stl { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); width: 680px; max-width: calc(100% - 40px); background: rgba(13,17,23,0.96); border: 1px solid #30363d; border-radius: 12px; backdrop-filter: blur(12px); box-shadow: 0 8px 32px rgba(0,0,0,0.6); z-index: 150; animation: stl-slide-up 0.22s cubic-bezier(0.25,0.46,0.45,0.94); user-select: none; overflow: hidden; }
+@keyframes stl-slide-up { from{opacity:0;transform:translateX(-50%) translateY(14px)}to{opacity:1;transform:translateX(-50%) translateY(0)} }
+.stl__header { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; border-bottom: 1px solid #21262d; }
+.stl__title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #c9d1d9; }
+.stl__icon { font-size: 14px; }
+.stl__date-badge { background: rgba(88,166,255,0.15); border: 1px solid rgba(88,166,255,0.3); color: #58a6ff; border-radius: 4px; padding: 2px 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.05em; }
+.stl__header-right { display: flex; align-items: center; gap: 8px; }
+.stl__speed { background: #161b22; border: 1px solid #30363d; border-radius: 4px; color: #c9d1d9; font-size: 12px; padding: 3px 8px; cursor: pointer; outline: none; }
+.stl__speed:hover { border-color: #58a6ff; }
+.stl__close { background: none; border: none; color: #8b949e; cursor: pointer; font-size: 16px; width: 24px; height: 24px; border-radius: 4px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.stl__close:hover { background: rgba(248,81,73,0.15); color: #f85149; }
+.stl__body { display: flex; align-items: center; gap: 12px; padding: 8px 16px 10px; }
+.stl__loading, .stl__empty { text-align: center; padding: 12px; color: #8b949e; font-size: 13px; }
+.stl__controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.stl__btn { background: #161b22; border: 1px solid #30363d; color: #8b949e; border-radius: 5px; width: 28px; height: 28px; cursor: pointer; font-size: 11px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; padding: 0; }
+.stl__btn:hover { background: #21262d; border-color: #58a6ff; color: #58a6ff; }
+.stl__btn--play { width: 34px; height: 34px; font-size: 14px; background: #1f6feb; border-color: #1f6feb; color: #fff; }
+.stl__btn--play:hover { background: #388bfd; border-color: #388bfd; }
+.stl__btn--playing { background: rgba(248,81,73,0.2); border-color: #f85149; color: #f85149; }
+.stl__btn--playing:hover { background: rgba(248,81,73,0.3); }
+.stl__slider-area { flex: 1; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.stl__slider-wrap { display: flex; align-items: center; gap: 8px; }
+.stl__year-label { font-size: 12px; color: #8b949e; white-space: nowrap; font-weight: 600; min-width: 28px; }
+.stl__year-label:last-child { text-align: right; }
+.stl__slider { flex: 1; accent-color: #58a6ff; height: 4px; cursor: pointer; }
+.stl__dots-wrap { position: relative; height: 14px; padding: 0 3px; }
+.stl__dots { position: relative; height: 100%; }
+.stl__dot { position: absolute; top: 50%; transform: translate(-50%,-50%); width: 7px; height: 7px; border-radius: 50%; background: #30363d; border: 1px solid #484f58; cursor: pointer; transition: all 0.12s; padding: 0; }
+.stl__dot:hover { background: #58a6ff; border-color: #58a6ff; transform: translate(-50%,-50%) scale(1.4); }
+.stl__dot--active { background: #58a6ff !important; border-color: #58a6ff !important; transform: translate(-50%,-50%) scale(1.8) !important; box-shadow: 0 0 6px rgba(88,166,255,0.9); }
+.stl__info { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; min-width: 80px; }
+.stl__current-date { font-size: 14px; font-weight: 700; color: #58a6ff; letter-spacing: 0.05em; }
+.stl__progress-text { font-size: 12px; color: #8b949e; font-variant-numeric: tabular-nums; }

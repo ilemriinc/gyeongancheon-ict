@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+
+  # ── React 프론트엔드 빌드 ─────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    volumes:
+      - /var/www/gyeongan/dist:/output
+    networks:
+      - gyeongan-network
+
+  # ── 전자정부 Gateway (Spring Boot) ───────────────────────
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    ports:
+      - "9003:8080"
+    environment:
+      - DB_HOST=172.19.0.11
+      - DB_PORT=5432
+      - DB_NAME=gyeongan
+      - DB_USER=gyeongan
+      - DB_PASSWORD=1234
+      - NODE_SERVER_URL=http://server:3000
+      - CORS_ORIGIN=http://106.251.242.228:9001
+    networks:
+      - gyeongan-network
+      - docker_default
+    restart: always
+
+  # ── Node.js Fastify 서버 + Python ────────────────────────
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "9002:3000"
+    environment:
+      - NODE_ENV=production
+      - SERVER_PORT=3000
+      - PROJECT_ROOT=/app
+      - SENTINEL_DATA=/data/sentinel_data
+    volumes:
+      - /var/www/gyeongan/sentinel_data:/data/sentinel_data
+      - /var/www/gyeongan/센티넬:/app/센티넬
+      - /var/www/gyeongan/경안천_DB:/app/경안천_DB
+    networks:
+      - gyeongan-network
+    restart: always
+
+networks:
+  gyeongan-network:
+    driver: bridge
+  docker_default:
+    external: true

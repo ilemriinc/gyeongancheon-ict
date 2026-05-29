@@ -1,0 +1,24 @@
+function FeaturePopup({ popup, onClose }) {
+  if (!popup) return null
+  return (
+    <div className="feature-popup" style={{ left: popup.pixel[0], top: popup.pixel[1] }}>
+      <div className="feature-popup__header">
+        <span className="feature-popup__title">{popup.title}</span>
+        <button className="feature-popup__close" onClick={onClose}>✕</button>
+      </div>
+      {popup.image && (
+        <div className="feature-popup__image-wrap">
+          <img src={popup.image} alt="현장사진" className="feature-popup__image" />
+        </div>
+      )}
+      <div className="feature-popup__body">
+        {popup.rows.map((row, i) => (
+          <div key={i} className="feature-popup__row">
+            <span className="feature-popup__key">{row.key}</span>
+            <span className={`feature-popup__val ${row.red ? 'feature-popup__val--red' : ''}`}>{row.val}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}

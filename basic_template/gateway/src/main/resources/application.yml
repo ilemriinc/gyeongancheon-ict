@@ -1,0 +1,65 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+    context-path: /
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        secure: false
+        same-site: lax
+
+spring:
+  application:
+    name: egov-gateway
+
+  # ━━ PostgreSQL DataSource ━━━━━━━━━━━━━━━━━━━━━━━━━━
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:gyeongan}
+    username: ${DB_USER:gyeongan}
+    password: ${DB_PASSWORD:1234}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: GatewayHikariPool
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # ━━ DB 초기화 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:sql/schema.sql
+      encoding: UTF-8
+
+  # ━━ MVC ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
+# ━━ Node.js 프록시 대상 서버 ━━━━━━━━━━━━━━━━━━━━━━━━
+nodejs:
+  server:
+    url: ${NODE_SERVER_URL:http://localhost:3000}
+    timeout: 30000
+
+# ━━ CORS 허용 Origin ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+cors:
+  allowed-origins: ${CORS_ORIGIN:http://localhost:5173}
+
+# ━━ 로깅 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+logging:
+  level:
+    root: INFO
+    com.template.gateway: DEBUG
+    org.springframework.security: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %highlight(%-5level) %cyan(%logger{36}) - %msg%n"
+  charset:
+    console: UTF-8
+    file: UTF-8

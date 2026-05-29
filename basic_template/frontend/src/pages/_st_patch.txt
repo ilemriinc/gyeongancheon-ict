@@ -1,0 +1,1 @@
+  ST:        new Style({ stroke: new Stroke({ color: '#1565c0', width: 3 }) }),

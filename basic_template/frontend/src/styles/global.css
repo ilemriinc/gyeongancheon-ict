@@ -1,0 +1,85 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=Share+Tech+Mono&display=swap');
+
+/* ?? CSS 蹂????????????????????????????????????????? */
+:root {
+  --bg-primary:    #040d18;
+  --bg-secondary:  #071525;
+  --bg-panel:      rgba(7, 21, 37, 0.92);
+  --bg-card:       rgba(0, 212, 255, 0.04);
+
+  --accent-cyan:   #00d4ff;
+  --accent-green:  #00ff88;
+  --accent-orange: #ff6b35;
+  --accent-red:    #ff3355;
+
+  --text-primary:  #e8f4f8;
+  --text-secondary:#7db8cc;
+  --text-muted:    #3a6070;
+
+  --border-dim:    rgba(0, 212, 255, 0.12);
+  --border-glow:   rgba(0, 212, 255, 0.5);
+
+  --sidebar-width: 240px;
+  --sidebar-collapsed: 64px;
+  --topbar-height: 52px;
+
+  --font-display: 'Orbitron', monospace;
+  --font-body:    'Noto Sans KR', sans-serif;
+  --font-mono:    'Share Tech Mono', monospace;
+  --font-bump:    2px;
+
+  --transition:   0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --glow-cyan:    0 0 20px rgba(0, 212, 255, 0.4);
+  --glow-green:   0 0 20px rgba(0, 255, 136, 0.4);
+}
+
+/* ?? 由ъ뀑 ???????????????????????????????????????????? */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: calc(15px + var(--font-bump));
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ?? ?ㅽ겕濡ㅻ컮 ???????????????????????????????????????? */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--accent-cyan); border-radius: 2px; }
+
+/* ?? OpenLayers 湲곕낯 ?ㅽ????ㅻ쾭?쇱씠????????????????? */
+.ol-viewport { cursor: crosshair !important; }
+.ol-attribution { display: none !important; }
+.ol-zoom {
+  bottom: 24px !important;
+  right: 24px !important;
+  top: auto !important;
+  left: auto !important;
+}
+.ol-zoom button {
+  background: var(--bg-panel) !important;
+  color: var(--accent-cyan) !important;
+  border: 1px solid var(--border-dim) !important;
+  font-size: calc(18px + var(--font-bump)) !important;
+  width: 32px !important;
+  height: 32px !important;
+  transition: all var(--transition) !important;
+}
+.ol-zoom button:hover {
+  background: var(--accent-cyan) !important;
+  color: var(--bg-primary) !important;
+  box-shadow: var(--glow-cyan) !important;
+}
+

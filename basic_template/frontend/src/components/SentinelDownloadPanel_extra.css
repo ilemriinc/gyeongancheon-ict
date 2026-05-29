@@ -1,0 +1,59 @@
+﻿/* ?? ?뱀뀡 ?ㅻ뜑 ?? */
+.sdp__section-header {
+  font-size: calc(12px + var(--font-bump));
+  font-weight: 700;
+  color: #58a6ff;
+  letter-spacing: 0.08em;
+  padding: 4px 0 2px;
+  border-bottom: 1px solid rgba(88,166,255,0.2);
+}
+
+/* ?? 援щ텇???? */
+.sdp__divider {
+  height: 1px;
+  background: #21262d;
+  margin: 4px 0;
+}
+
+/* ?? ?꾩쿂由??덈궡 ?? */
+.sdp__preprocess-info {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.sdp__preprocess-step {
+  font-size: calc(11px + var(--font-bump));
+  color: #8b949e;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sdp__preprocess-step::before {
+  content: '';
+  display: inline-block;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: #30363d;
+  flex-shrink: 0;
+}
+
+/* ?? ?꾩쿂由?踰꾪듉 ?? */
+.sdp__btn--preprocess {
+  background: #1a472a;
+  color: #3fb950;
+  border: 1px solid rgba(63,185,80,0.3);
+}
+.sdp__btn--preprocess:hover:not(:disabled) {
+  background: #22633a;
+  border-color: #3fb950;
+}
+
+/* ?? ?꾩쿂由?吏꾪뻾瑜?(珥덈줉) ?? */
+.sdp__progress-fill--green {
+  background: linear-gradient(90deg, #1a472a, #3fb950) !important;
+}
+
